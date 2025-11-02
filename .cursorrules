@@ -1,0 +1,79 @@
+# Project Goal
+# Build a simple Tetris game in Flutter using Riverpod for state management and SharedPreferences for saving high scores.
+
+# Core Requirements
+- Use Flutter
+- Use Riverpod for state management
+- Use SharedPreferences to store and load high scores
+- Game must have basic Tetris mechanics:
+  - Falling blocks
+  - Move left/right
+  - Rotate blocks
+  - Line clear logic
+- Display high score
+- Simple UI, minimal assets
+- No Firebase, no heavy architecture, no tests
+
+# Engineering Guidelines
+- Keep code clean, modular and bug-free
+- Follow SOLID lite — don't overarchitect
+- Create separate files for providers, models, game logic, and UI widgets
+- Ensure smooth game loop — no frame drops
+- Use `Ticker`/`AnimationController` for block falling timing
+- Store high score when game over
+- Load high score on startup
+- No comments
+- No unnecessary async where sync works
+
+# File & Structure Rules
+# Suggested structure
+lib/
+ ├─ main.dart
+ ├─ core/
+ │    └─ constants.dart (board size, colors, speed)
+ ├─ providers/
+ │    ├─ game_provider.dart
+ │    └─ highscore_provider.dart
+ ├─ models/
+ │    ├─ block.dart
+ │    ├─ tetromino.dart
+ │    └─ game_state.dart
+ ├─ services/
+ │    └─ storage_service.dart  # SharedPreferences wrapper
+ ├─ ui/
+ │    ├─ game_board.dart
+ │    ├─ game_screen.dart
+ │    └─ scoreboard_widget.dart
+
+# Riverpod Rules
+- Use `StateNotifier` for game logic
+- Keep UI reactive
+- No setState except for primitive widgets only if really needed
+- Prefer `ref.watch()` in UI and `ref.read()` inside callbacks
+
+# Shared Preferences Rules
+- Save high score on game over
+- Expose functions via a storage service
+- Load high score before game starts
+
+# UI Rules
+- Grid view for Tetris board
+- Simple and clean — no fancy animations beyond falling blocks
+- Show score + highest score on top
+- Provide restart / play button
+
+# Performance Rules
+- Avoid rebuilding entire board unnecessarily
+- Efficient repainting (use Board painter or Grid widget)
+- Frame-safe updates (use Ticker)
+
+# Forbidden
+- No extra state management libraries
+- No Firebase / Hive / SQL
+- No unnecessary dependencies
+- No overly fancy UI — simple clean game only
+- No tests required
+
+# Goal Reminder
+- Focus on correctness + clean code + meeting functional requirements
+- This project is for a hiring assignment — clarity matters more than advanced features
