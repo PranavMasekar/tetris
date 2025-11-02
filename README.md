@@ -1,16 +1,68 @@
-# tetris
+# Tetris
 
-A new Flutter project.
+A simple Tetris game built with Flutter using Riverpod for state management and SharedPreferences for saving high scores.
 
-## Getting Started
+## Prerequisites
 
-This project is a starting point for a Flutter application.
+- Flutter SDK (3.9.0 or higher)
+- Dart SDK (included with Flutter)
+- A device or emulator/simulator for testing
 
-A few resources to get you started if this is your first Flutter project:
+## Installation
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+1. Clone this repository:
+```bash
+git clone <repository-url>
+cd tetris
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+2. Install dependencies:
+```bash
+flutter pub get
+```
+
+## Running the Project
+
+### Run on a connected device or emulator:
+```bash
+flutter run
+```
+
+This will launch the app on your default device. If you have multiple devices connected, you can specify which one to use:
+
+```bash
+flutter devices  # List available devices
+flutter run -d <device-id>  # Run on specific device
+```
+
+### Run on specific platforms:
+
+**Android:**
+```bash
+flutter run -d android
+```
+
+**iOS:**
+```bash
+flutter run -d ios
+```
+
+**Web:**
+```bash
+flutter run -d chrome
+```
+
+**macOS:**
+```bash
+flutter run -d macos
+```
+
+**Windows:**
+```bash
+flutter run -d windows
+```
+
+**Linux:**
+```bash
+flutter run -d linux
+```
